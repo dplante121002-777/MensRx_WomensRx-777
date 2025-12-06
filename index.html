@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealthPro Direct — Oz × NEPQ Investor Script</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: #020617;
+      --panel-alt: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.16);
+      --accent-strong: rgba(56,189,248,0.6);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #020617 0, #000 70%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+      padding: 1.2rem 1rem;
+      border-radius: 1rem;
+      background: radial-gradient(circle at top left, #020617 0, #000 65%);
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 20px 40px rgba(15,23,42,0.9);
+    }
+
+    h1 {
+      margin: 0 0 0.3rem;
+      font-size: 1.4rem;
+      letter-spacing: .03em;
+    }
+
+    h2 {
+      margin: 0.1rem 0 0.7rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.55);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill.primary {
+      border-color: var(--accent-strong);
+      color: var(--accent);
+      background: linear-gradient(90deg, var(--accent-soft), transparent);
+    }
+
+    .note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    details {
+      margin-bottom: 0.85rem;
+      border-radius: 0.9rem;
+      background: radial-gradient(circle at top left, #020617 0, #000 70%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    details[open] {
+      border-color: var(--accent-strong);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.9);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .summary-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .summary-title {
+      font-weight: 600;
+      letter-spacing: .02em;
+    }
+
+    .summary-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .summary-icon {
+      flex-shrink: 0;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    details[open] .summary-icon {
+      background: var(--accent);
+      color: #020617;
+    }
+
+    .content {
+      padding: 0.72rem 0.95rem 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .quote {
+      padding-left: 0.6rem;
+      border-left: 2px solid rgba(148,163,184,0.7);
+      margin: 0.3rem 0 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    .quote p {
+      margin: 0 0 0.55rem;
+    }
+
+    .quote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote strong {
+      color: var(--accent);
+    }
+
+    ul {
+      padding-left: 1.1rem;
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    ul li { margin-bottom: 0.25rem; }
+
+    .tagline {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .footer {
+      margin-top: 1.3rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      header { padding: 1.5rem 1.4rem 1.3rem; }
+      h1 { font-size: 1.6rem; }
+      h2 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Oz × NEPQ Investor Interview Script</h1>
+      <h2>HealthPro Direct IP, Inc. — $250K Seed for 5%</h2>
+      <div class="pill-row">
+        <span class="pill primary">Use live during Scott’s cousin meeting</span>
+        <span class="pill">Interview frame (not sales pitch)</span>
+        <span class="pill">Oz Pearlman + Jeremy Miner style</span>
+      </div>
+      <p class="note">
+        Scroll and tap each section. Read it almost verbatim, but in Glen’s natural tone.  
+        This script assumes: <strong>you’re being interviewed</strong> for a $250K seed check.
+      </p>
+    </header>
+
+    <!-- 1. Frame Grab -->
+    <details open>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">1. Frame Grab — Make Him Give You His Criteria</span>
+          <span class="summary-sub">Flip the dynamic: you ask first.</span>
+        </div>
+        <div class="summary-icon">1</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            Before we dive into numbers, I’d actually like to understand <em>your</em> lens first.
+            When you evaluate an early-stage company, what are the two or three things you look for
+            <strong>before</strong> you even consider investing?
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; Pause. Let him talk. Nod, take notes. This silently puts you in the “interviewer” frame.
+        </p>
+      </div>
+    </details>
+
+    <!-- 2. Curiosity Loop -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">2. Curiosity Loop — Make Him Describe the Problem</span>
+          <span class="summary-sub">NEPQ: problem awareness & consequence awareness.</span>
+        </div>
+        <div class="summary-icon">2</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            That makes total sense. I’m curious — from your perspective,
+            <strong>where do you see the biggest gap or missed opportunity in telehealth or modern wellness right now?</strong>
+          </p>
+          <p>
+            Interesting… and <strong>why do you think no one’s really solved that properly yet?</strong>
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; Let him talk. He is now describing the problem <em>you</em> solve. You will reuse his words later.
+        </p>
+      </div>
+    </details>
+
+    <!-- 3. Lambo Reveal -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">3. Lambo Engine Reveal — Infrastructure Is Built</span>
+          <span class="summary-sub">You’re not pitching an idea; you’re unveiling a built machine.</span>
+        </div>
+        <div class="summary-icon">3</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            That’s exactly the gap we’re aimed at.
+            We’ve already built the entire platform — the compounding and pharmacy relationships,
+            the telehealth system, fulfillment, the brands, the backend infrastructure.
+            It’s not theoretical.
+          </p>
+          <p>
+            The way I describe it is simple:
+            <strong>we already have the Lamborghini.</strong>
+            We’re not welding the frame or sketching the engine on a napkin.
+            The car is built, the 12-cylinder engine is in, and it’s sitting in the garage.
+          </p>
+          <p>
+            This <strong>$250K seed round</strong> isn’t for construction — it’s a few gallons of
+            <strong>high-octane fuel</strong> so we can turn the key.
+          </p>
+          <p>
+            And the moment you turn the ignition on a 12-cylinder, every neighbor comes outside because they hear the roar.
+            That’s our proof-of-concept phase:
+            showing the engine running loud enough that the market can’t ignore it.
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; Use a calm voice, slower pacing. Let the picture sit in his mind.
+        </p>
+      </div>
+    </details>
+
+    <!-- 4. Seed Logic -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">4. Seed Logic — $250K for 5% (Clean, Early, Before Institutions)</span>
+          <span class="summary-sub">Simple structure; scale money, not setup money.</span>
+        </div>
+        <div class="summary-icon">4</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            Structurally, it’s very clean.
+            We’re raising <strong>$250,000 for 5% equity</strong>, which implies a <strong>$5 million pre-money valuation</strong>.
+          </p>
+          <p>
+            It’s Class B non-voting equity — I keep Class A voting control so we can execute without governance chaos,
+            but economically your stake participates in the same upside.
+          </p>
+          <p>
+            And this <strong>$250K is pure scale money, not setup money.</strong>
+            The car is already built — this is just fuel and ignition.
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; If he wants detailed use-of-funds, you can expand, but keep this part simple and confident.
+        </p>
+      </div>
+    </details>
+
+    <!-- 5. Timing Q -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">5. Timing Question — Make Him Admit the Cost of Waiting</span>
+          <span class="summary-sub">He explains why missing this window is expensive.</span>
+        </div>
+        <div class="summary-icon">5</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            Let me ask you this —
+            <strong>if a company already has the infrastructure built</strong> — pharmacy, telehealth, fulfillment, IP, products —
+            and just needs ignition capital to scale…
+          </p>
+          <p>
+            <strong>What usually happens when someone waits too long and tries to enter that kind of opportunity later?</strong>
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; He’ll usually say: “You miss the window, valuations jump, you pay more for less.”  
+          That’s his brain selling himself on being early.
+        </p>
+      </div>
+    </details>
+
+    <!-- 6. Reflect & Seed Value -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">6. Reflect His Logic Back — Seed Is the Window</span>
+          <span class="summary-sub">Use his own words to justify the raise.</span>
+        </div>
+        <div class="summary-icon">6</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            Exactly — and that’s why we’ve priced this where we have.
+            This seed round is essentially the last moment <strong>before</strong> those valuation steps kick in.
+          </p>
+          <p>
+            Once we’ve ignited the engine and have proof of concept
+            — subscribers, clinical data, early clinic traction —
+            the cost of entry for anyone else naturally goes up.
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; You’re not arguing. You’re calmly agreeing with the logic he just gave you.
+        </p>
+      </div>
+    </details>
+
+    <!-- 7. Oz + NEPQ Soft Close -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">7. Oz × NEPQ Soft Close — “What Would You Need to See?”</span>
+          <span class="summary-sub">He tells you the conditions to say yes.</span>
+        </div>
+        <div class="summary-icon">7</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            Based on everything we’ve covered — the infrastructure already built, the timing, the dual-gender model —
+            <strong>what would you need to see or feel</strong> to be comfortable taking the full <strong>$250K position</strong> as our seed investor?
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; This is the money question.  
+          He will now reveal his real criteria, concerns, and conditions for saying yes.
+        </p>
+      </div>
+    </details>
+
+    <!-- 8. “Think About It” Handling -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">8. “Think About It” — Decode What That Means</span>
+          <span class="summary-sub">Turn a stall into clarity.</span>
+        </div>
+        <div class="summary-icon">8</div>
+      </summary>
+      <div class="content">
+        <span class="label">If he says: “I need to think about it.”</span>
+        <div class="quote">
+          <p>
+            Totally fair — this is a serious investment.
+            When you say <strong>“think about it”</strong>, what specifically are you wanting to think through?
+          </p>
+          <p>
+            Would it help if I walked you through that part so you leave today with complete clarity?
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; You’re not pushing. You’re offering clarity. Most real objections will surface here.
+        </p>
+      </div>
+    </details>
+
+    <!-- 9. Risk Honesty -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">9. Risk Transparency — Build Trust</span>
+          <span class="summary-sub">Be blunt, calm, and professional.</span>
+        </div>
+        <div class="summary-icon">9</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            Just to be very clear, because I respect your time and capital:
+            this is an equity investment — it’s not risk-free.
+            If we miss the plan or markets turn against us, equity can go to zero.
+          </p>
+          <p>
+            That’s exactly why we’re doing this as a Reg D private placement with full disclosures from our securities attorney.
+            I’d rather over-disclose the risk and keep your trust than understate it just to get a check.
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; This increases, not decreases, your credibility.
+        </p>
+      </div>
+    </details>
+
+    <!-- 10. Final Next-Step Close -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">10. Final Next Step — Docs & Serious Consideration</span>
+          <span class="summary-sub">No pressure, but clear direction.</span>
+        </div>
+        <div class="summary-icon">10</div>
+      </summary>
+      <div class="content">
+        <span class="label">Script</span>
+        <div class="quote">
+          <p>
+            What I’d like to do after this conversation is send you two things:
+          </p>
+          <ul>
+            <li>The investor deck — so you can see the visuals and projections</li>
+            <li>The password-protected legal packet from our securities attorney — so you can review the exact terms and risk factors</li>
+          </ul>
+          <p>
+            After you’ve had a chance to sit with it — maybe talk it over with Scott —
+            we can hop back on a call and go through any specific questions.
+          </p>
+          <p>
+            <strong>
+              If everything checks out there and matches what you told me you look for,
+              would taking the full $250K seed position be something you’d seriously consider?
+            </strong>
+          </p>
+        </div>
+        <p class="tagline">
+          &rarr; Say this slowly. Then stop talking. Let him answer.
+        </p>
+      </div>
+    </details>
+
+    <!-- 11. Ultra-short cheat -->
+    <details>
+      <summary>
+        <div class="summary-main">
+          <span class="summary-title">11. Ultra-Short Pocket Cheat Sheet</span>
+          <span class="summary-sub">If you only glance at one thing, glance here.</span>
+        </div>
+        <div class="summary-icon">★</div>
+      </summary>
+      <div class="content">
+        <ul>
+          <li><strong>1. Criteria:</strong> “What do you look for before you invest?”</li>
+          <li><strong>2. Problem:</strong> “Where’s the biggest gap in telehealth/wellness?”</li>
+          <li><strong>3. Lambo:</strong> Infrastructure built, $250K = fuel to turn the key.</li>
+          <li><strong>4. Timing:</strong> “What happens if someone waits to enter this kind of opportunity?”</li>
+          <li><strong>5. Soft close:</strong> “What would you need to see or feel to be comfortable taking the full $250K position?”</li>
+          <li><strong>6. Docs:</strong> Send deck + legal packet. “If everything checks out, is the full $250K something you’d seriously consider?”</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="footer">
+      Built for Glen’s 10:00 AM investor interview.  
+      Tap a section, read it, let him talk, and guide — don’t chase.
+    </div>
+  </div>
+</body>
+</html>
